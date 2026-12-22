@@ -454,7 +454,7 @@ const APPS = {
       el.querySelector('#prev').onclick=()=>{ p=(p-1+H.length)%H.length; r(); };
       el.querySelector('#next').onclick=()=>{ p=(p+1)%H.length; r(); }; r(); } },
   recuerdos:{ t:'🧸 recuerdos.zip', f:'♡ recuerdos — hecho con amor', w:470, build(){
-    const R=CONFIG.recuerdos; return `<div class="board"><div class="txt"><h2>nuestro<b>tablero de recuerdos</b></h2>
+    const R=CONFIG.recuerdos; return `<div class="board"><div class="txt"><h2><b>tablero de recuerdos</b></h2>
       <div class="note" id="note">${R[0].nota}</div><small>Toca una foto para leer su nota</small></div>
       <div class="strip">${R.map((r,i)=>`<img data-i="${i}" src="${r.src}" style="object-position:${r.pos}">`).join('')}</div></div>`; },
     init(el){ el.querySelectorAll('.strip img').forEach(im=>im.onclick=()=>{ el.querySelector('#note').textContent=CONFIG.recuerdos[im.dataset.i].nota; }); } },
